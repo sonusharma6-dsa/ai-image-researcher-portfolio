@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonu Sharma - AI Prompt Engineer & Visual Researcher</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #8a2be2;
+      --primary-glow: rgba(138, 43, 226, 0.15);
+      --secondary: #00f5d4;
+      --dark-bg: #0b0f19;
+      --card-bg: rgba(22, 28, 45, 0.4);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Container holding the resume */
+    .resume-container {
+      width: 100%;
+      max-width: 950px;
+      background: linear-gradient(135deg, rgba(20, 26, 43, 0.7) 0%, rgba(10, 14, 25, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: rgba(15, 21, 37, 0.5);
+      border-right: 1px solid var(--border-color);
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .profile-section {
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 25px;
+    }
+
+    .profile-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .profile-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .contact-item a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item a:hover {
+      color: var(--secondary);
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-badge {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      transition: all 0.3s ease;
+    }
+
+    .skill-badge:hover {
+      background: var(--primary-glow);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .summary-section p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .experience-card {
+      margin-bottom: 25px;
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .job-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .job-date {
+      font-size: 12px;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .job-company {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .job-desc {
+      list-style-type: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .job-desc li::before {
+      content: '✦';
+      color: var(--secondary);
+      margin-right: 8px;
+    }
+
+    .project-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .project-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .project-link {
+      font-size: 12px;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+
+      .resume-container {
+        border: none;
+        box-shadow: none;
+        background: #fff;
+        color: #000;
+        grid-template-columns: 240px 1fr;
+        max-width: 100%;
+        border-radius: 0;
+      }
+
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid #ddd;
+        padding: 20px;
+      }
+
+      .main-content {
+        padding: 20px;
+      }
+
+      .profile-name {
+        background: none;
+        -webkit-text-fill-color: initial;
+        color: #000;
+        font-size: 24px;
+      }
+
+      .profile-title, .job-date, .project-link, .job-desc li::before {
+        color: #444;
+      }
+
+      .skill-badge {
+        background: #f0f0f0;
+        border: 1px solid #ccc;
+        color: #000;
+      }
+
+      .project-card {
+        background: #fff;
+        border: 1px solid #ddd;
+      }
+
+      .summary-section p, .job-desc, .project-desc, .contact-item {
+        color: #333;
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .resume-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="resume-container">
+    
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      
+      <div class="profile-section">
+        <h1 class="profile-name">Sonu Sharma</h1>
+        <div class="profile-title">AI Prompt Engineer</div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span>📧</span>
+            <a href="mailto:ramprashadkumar11@gmail.com">ramprashadkumar11@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span>🌐</span>
+            <a href="https://github.com/sonusharma6-dsa" target="_blank">github.com/sonusharma6-dsa</a>
+          </div>
+          <div class="contact-item">
+            <span>💼</span>
+            <a href="https://github.com/sonusharma6-dsa/ai-image-researcher-portfolio" target="_blank">Portfolio Repository</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">AI Generation</h2>
+        <div class="skills-list">
+          <span class="skill-badge">Midjourney v6</span>
+          <span class="skill-badge">Flux.1 Dev</span>
+          <span class="skill-badge">Stable Diffusion XL</span>
+          <span class="skill-badge">Leonardo AI</span>
+          <span class="skill-badge">Ideogram 2.0</span>
+          <span class="skill-badge">Adobe Firefly</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Prompt Engineering</h2>
+        <div class="skills-list">
+          <span class="skill-badge">Aspect Ratio steering</span>
+          <span class="skill-badge">Token Weighting</span>
+          <span class="skill-badge">Negative Prompts</span>
+          <span class="skill-badge">Text Rendering</span>
+          <span class="skill-badge">Style Control</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Tech & Scripting</h2>
+        <div class="skills-list">
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">Shell Scripting</span>
+          <span class="skill-badge">Git & GitHub</span>
+          <span class="skill-badge">Node.js</span>
+          <span class="skill-badge">React</span>
+          <span class="skill-badge">ComfyUI Workflows</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Design & Research</h2>
+        <div class="skills-list">
+          <span class="skill-badge">Composition (Rule of Thirds)</span>
+          <span class="skill-badge">Lighting Theory</span>
+          <span class="skill-badge">Color Theory</span>
+          <span class="skill-badge">Design Trends Analysis</span>
+          <span class="skill-badge">Post-processing</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Right Main Content -->
+    <main class="main-content">
+      
+      <section class="summary-section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p>
+          Technically-grounded AI Prompt Engineer and Visual Researcher with a strong background in software development. Expert at structuring, testing, and optimizing prompts for state-of-the-art AI image generators (Midjourney v6, Flux.1, SDXL, Leonardo AI, Ideogram, and Adobe Firefly). Proficient in building Python-based prompt automation workflows, conducting design trend analysis, and post-processing/upscaling visual assets for commercial campaigns.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Professional Experience</h2>
+        
+        <div class="experience-card">
+          <div class="job-header">
+            <h3 class="job-title">AI Prompt Engineer & Visual Designer</h3>
+            <span class="job-date">Jan 2025 - Present</span>
+          </div>
+          <div class="job-company">Portfolio Projects</div>
+          <ul class="job-desc">
+            <li>Developed a comprehensive open-source prompt library and research portfolio repository.</li>
+            <li>Built and optimized prompt templates for commercial visual design, reducing image generation iterations by 40% through strict lighting and camera gear tokens.</li>
+            <li>Conducted deep composition and color theory case studies, formulating structured guidelines for lighting and aspect ratios to align with marketing campaign goals.</li>
+            <li>Authored a Python-based prompt generator tool to automate batch-generating prompt variations for Midjourney, Flux, and SDXL models based on design presets.</li>
+          </ul>
+        </div>
+
+        <div class="experience-card">
+          <div class="job-header">
+            <h3 class="job-title">Full Stack & Open Source Developer</h3>
+            <span class="job-date">June 2024 - Present</span>
+          </div>
+          <div class="job-company">GitHub Open Source Contribution</div>
+          <ul class="job-desc">
+            <li>Contributed to various high-profile open-source repositories on GitHub, including developing rate-limiting modules and graceful shutdown logic for compiler APIs.</li>
+            <li>Finetuned CSS styles and responsive design layouts for framework components, establishing consistent branding and aesthetics.</li>
+            <li>Implemented frontend components utilizing advanced UI styling systems like GlassyUI.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <section>
+        <h2 class="section-title">Selected Projects</h2>
+        
+        <div class="project-grid">
+          
+          <div class="project-card">
+            <div class="project-title">
+              <span>AI Image Generation & Research Portfolio</span>
+              <a href="https://github.com/sonusharma6-dsa/ai-image-researcher-portfolio" target="_blank" class="project-link">View Repo ↗</a>
+            </div>
+            <p class="project-desc">
+              An advanced repository featuring structured prompting guides for Midjourney, Flux.1, and SDXL. Includes a design case study detailing contemporary aesthetic trends (Glassmorphism, Retro-Brutalism), HSL color palettes, and a Python automation script for batch-generating prompts.
+            </p>
+          </div>
+
+          <div class="project-card">
+            <div class="project-title">
+              <span>AI Resume Analyser</span>
+              <a href="https://github.com/sonusharma6-dsa/100_days_100_web_project/tree/main/public/AI-Resume-Analyser" target="_blank" class="project-link">View Repo ↗</a>
+            </div>
+            <p class="project-desc">
+              Built a lightweight web interface that analyzes resumes against target job descriptions using AI, highlighting missing keywords, formatting errors, and overall relevance.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
